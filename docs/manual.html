@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>File Renaming Utility 1.2 | User Manual</title>
+  <style>
+:root { color-scheme: light; }
+html { background:#eef2f6; }
+body {
+  box-sizing:border-box;
+  max-width:1000px;
+  margin:24px auto 48px;
+  padding:34px 42px 52px;
+  background:#fff;
+  color:#20252b;
+  font-family:"Segoe UI", Arial, sans-serif;
+  font-size:16px;
+  line-height:1.58;
+  border:1px solid #d9e0e7;
+  border-radius:10px;
+  box-shadow:0 4px 18px rgba(0,0,0,.08);
+  overflow-wrap:anywhere;
+}
+header#title-block-header { margin-bottom:24px; text-align:left; }
+h1.title { color:#14365d; font-size:30px; margin:0 0 8px; border-bottom:2px solid #dbe6f0; padding-bottom:10px; }
+h1 { color:#173d66; font-size:28px; margin-top:1.5em; }
+h2 { color:#2b608f; font-size:21px; margin-top:1.35em; }
+h3 { color:#355f7f; font-size:17px; }
+a { color:#155d91; }
+a:hover { color:#0c4369; }
+p { margin:0.75em 0; }
+blockquote {
+  margin:16px 0;
+  padding:12px 18px;
+  border-left:4px solid #4f83b2;
+  background:#f5f9fc;
+  color:#2a3d4f;
+  border-radius:4px;
+}
+img {
+  display:block;
+  max-width:100%;
+  height:auto;
+  margin:16px auto;
+  border:1px solid #d9e0e7;
+  border-radius:4px;
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:16px 0 20px;
+  font-size:0.96em;
+}
+th, td { border:1px solid #cbd5df; padding:9px 10px; vertical-align:top; }
+th { background:#eaf2f8; color:#203b54; text-align:left; }
+ul, ol { padding-left:1.7em; }
+code { background:#f3f5f7; padding:1px 4px; border-radius:3px; }
+hr { border:0; border-top:1px solid #d8e0e7; margin:22px 0; }
+.disclaimer-box {
+  margin:14px 0 28px;
+  padding:18px 20px;
+  background:#fff8e8;
+  border:1px solid #e6c56a;
+  border-left:6px solid #d59a00;
+  border-radius:6px;
+}
+.disclaimer-box h1 { margin-top:0; color:#714f00; font-size:25px; }
+@media (max-width: 760px) {
+  body { margin:0; border-radius:0; border:0; padding:20px 18px 36px; box-shadow:none; }
+  h1, h1.title { font-size:24px; }
+  h2 { font-size:19px; }
+  table { font-size:14px; }
+}
+@media print {
+  html { background:#fff; }
+  body { margin:0; max-width:none; border:0; box-shadow:none; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">File Renaming Utility 1.2 | User Manual</h1>
+</header>
+<p><strong>File Renaming Utility 1.2</strong></p>
+<p>User Manual</p>
+<p>Windows desktop utility for controlled renaming of files in folders
+and subfolders, with validation, cleanup, preview, reporting, and
+rollback.</p>
+<p>© yogihit@gmail.com<br />
+August 2026</p>
+<h1 id="contents">Contents</h1>
+<p><a href="#important-notice-and-disclaimer">Important Notice and
+Disclaimer</a><br /><a href="#overview">1. Overview</a></p>
+<p><a href="#getting-started">2. Getting Started</a></p>
+<p><a href="#mode-1-export-file-list">3. Mode 1, Export File
+List</a></p>
+<p><a href="#excel-csv-columns">4. Excel / CSV Columns</a></p>
+<p><a href="#mode-2-import-rename">5. Mode 2, Import &amp;
+Rename</a></p>
+<p><a href="#clean-file-names">6. Clean File Names</a></p>
+<p><a href="#validation-preview">7. Validation &amp; Preview</a></p>
+<p><a href="#rename-files">8. Rename Files</a></p>
+<p><a href="#undo-rollback">9. Undo / Rollback</a></p>
+<p><a href="#rename-rollback-preview">10. Rename / Rollback
+Preview</a></p>
+<p><a href="#about-and-help">11. About and Help</a></p>
+<p><a href="#safety-rules">12. Safety Rules</a></p>
+<p><a href="#troubleshooting">13. Troubleshooting</a></p>
+<div class="disclaimer-box"><h1 id="important-notice-and-disclaimer">Important Notice and
+Disclaimer</h1>
+<p>This manual, including screenshots, examples, sample file names, and other illustrative material, is provided for general information and demonstration purposes only. Actual screens, files, folders, results, and system behavior may vary depending on the Windows environment, system configuration, permissions, installed software, and user data. </p>
+<p>File Renaming Utility is provided on an “as is” and “as available” basis, to the maximum extent permitted by applicable law. The author and developer make no warranties or representations, express or implied, regarding the software or this manual, including its accuracy, completeness, reliability, availability, suitability for a particular purpose, or uninterrupted or error-free operation. </p>
+<p>The user is responsible for selecting files and folders, reviewing imported data, checking validation and preview results, confirming rename and rollback operations, and maintaining appropriate backups. Before performing large, important, or irreversible file operations, users should verify the intended results and maintain independent backups of important data. </p>
+<p>To the maximum extent permitted by applicable law, the author and developer shall not be liable for any loss or damage arising from or related to the use of, or inability to use, the software, including loss of or damage to files or data, unintended renaming, loss of business, business interruption, loss of profits, or any indirect, incidental, special, consequential, or exemplary damages. </p>
+<p>The user acknowledges that any file operation may involve risks arising from the user’s system, permissions, storage devices, third-party software, operating system behavior, or other circumstances beyond the reasonable control of the author and developer. </p>
+<p>Nothing in this notice excludes or limits any liability, warranty, consumer right, statutory protection, or other legal right that cannot lawfully be excluded or limited under the applicable law of the user’s jurisdiction. </p>
+<p>This notice is intended as a general software disclaimer and does not constitute legal advice. Where the software is distributed commercially, provided to consumers, or used in a regulated or business-critical environment, the applicable terms should be reviewed by appropriately qualified legal counsel.</p>
+<p></p>
+</div><h1 id="overview">1. Overview</h1>
+<p>File Renaming Utility is designed to rename files inside their
+existing folders. Standard rename operations do not move, copy, delete,
+or reorganize folders.</p>
+<p><strong>Export:</strong> Scan one or more main folders recursively
+and create a working Excel or CSV file.</p>
+<p><strong>Edit:</strong> Change the requested name in Column C. The
+file extension is kept separately in Column D.</p>
+<p><strong>Validate:</strong> Check source files, target names, Windows
+filename rules, conflicts, and access problems before any rename
+happens.</p>
+<p><strong>Rename:</strong> Rename only after validation and user
+confirmation.</p>
+<p><strong>Rollback:</strong> Undo the most recent completed rename
+transaction when its transaction record is available.</p>
+<p><strong>Help:</strong> Use About → Help to open this manual in the
+default web browser.</p>
+<h1 id="getting-started">2. Getting Started</h1>
+<p>Launch <strong>File_Renaming_Utility.exe</strong>. The main window
+opens centered on the active display. Resize it as needed. If the
+content becomes larger than the visible area, scrolling is
+available.<br />
+<br />
+<img src="images/image1.png"
+style="width:6.9in;height:4.8875in" /></p>
+<blockquote>
+<p>Recommended first test: use a small folder containing a few files.
+Export, edit one or two names, validate, preview, and rename. Confirm
+the result before using the utility on a large folder tree.</p>
+</blockquote>
+<h1 id="mode-1-export-file-list">3. Mode 1, Export File List</h1>
+<p>Mode 1 creates the working list that you will later edit and
+import.</p>
+<h2 id="select-folders">3.1 Select folders</h2>
+<p>Use Add Folder to select each main folder. You do not need to add
+every subfolder. The utility scans all nested folders automatically.</p>
+<p>Remove deletes selected entries from the list. Clear removes all
+selected folders.</p>
+<p>Drag-and-drop folder selection may be available when the bundled
+Windows/Tkinter drag-and-drop support is working. If drag-and-drop is
+unavailable, use Add Folder.<br />
+<img src="images/image2.png"
+style="width:2.85009in;height:1.21694in" /></p>
+<h2 id="export">3.2 Export</h2>
+<p>Click EXPORT FILE LIST. A Windows Save As dialog is used to choose
+the destination and format.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Format</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>.xlsx</td>
+<td>Recommended spreadsheet format. Suitable for Microsoft Excel and
+LibreOffice Calc.</td>
+</tr>
+<tr class="even">
+<td>.csv</td>
+<td>Simple portable tabular format. Suitable for LibreOffice Calc and
+other spreadsheet software.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="images/image3.png"
+style="width:2.96351in;height:2.17401in" /></p>
+<p>The utility does not create legacy binary .xls files.</p>
+<h1 id="excel-csv-columns">4. Excel / CSV Columns</h1>
+<p>The exported working file uses four columns.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Column</strong></th>
+<th><strong>Meaning</strong></th>
+<th><strong>User action</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A, File Path</td>
+<td>Folder containing the file.</td>
+<td>Normally leave unchanged.</td>
+</tr>
+<tr class="even">
+<td>B, File Name</td>
+<td>Original file name without the extension.</td>
+<td>Normally leave unchanged.</td>
+</tr>
+<tr class="odd">
+<td>C, New File Name</td>
+<td>Requested new name without the extension.</td>
+<td>Main editable field.</td>
+</tr>
+<tr class="even">
+<td>D, Extension</td>
+<td>Original extension, for example .mp3.</td>
+<td>Do not modify. If changed, the utility will ask whether to continue
+using the original extension.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="images/image4.png"
+style="width:6.9in;height:1.09097in" /></p>
+<blockquote>
+<p>Example: Column B = 04 Raaton Ko Chori Chori, Column C = 04 Raaton Ko
+Chori Chori JPN, Column D = .mp3. The target file becomes 04 Raaton Ko
+Chori Chori JPN.mp3.</p>
+</blockquote>
+<h1 id="mode-2-import-rename">5. Mode 2, Import &amp; Rename</h1>
+<p>Select the exported and edited Excel or CSV file with Browse...</p>
+<blockquote>
+<p>IMPORT → VALIDATE → PREVIEW → USER CONFIRMATION → RENAME → REPORT</p>
+</blockquote>
+<p>The application does not immediately rename files just because an
+import file was selected.<br />
+<img src="images/image5.png"
+style="width:4.29035in;height:2.44743in" /></p>
+<h1 id="clean-file-names">6. Clean File Names</h1>
+<p>CLEAN FILE NAMES is a one-click preparation tool for Column C. It is
+useful when translated or manually edited names contain characters that
+Windows does not allow in file names.</p>
+<p>The cleaner works on Column C and saves a new cleaned file. It does
+not overwrite the original working file. Columns A, B, and D remain
+unchanged.</p>
+<ul>
+<li><p>Removes leading or trailing spaces.</p></li>
+<li><p>Removes trailing periods.</p></li>
+<li><p>Replaces Windows-invalid filename characters with a readable safe
+separator.</p></li>
+<li><p>Preserves valid Unicode text, including Japanese
+characters.</p></li>
+<li><p>Does not change the extension.<br />
+<br />
+<img src="images/image6.png"
+style="width:6.3454in;height:1.45224in" /></p></li>
+</ul>
+<blockquote>
+<p>Important: cleanup is a naming transformation, not file-format
+conversion. Changing a name such as Drawing.dwg to Drawing.pdf does not
+convert the DWG contents into a PDF. Column D is protected against
+silent extension changes.</p>
+</blockquote>
+<h1 id="validation-preview">7. Validation &amp; Preview</h1>
+<p>Click VALIDATE &amp; PREVIEW. Each record is checked before Rename
+becomes available.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Status</strong></th>
+<th><strong>Meaning</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ready</td>
+<td>Source file exists and the requested rename is valid.</td>
+</tr>
+<tr class="even">
+<td>No Change</td>
+<td>New name is the same as the current name.</td>
+</tr>
+<tr class="odd">
+<td>Not Found</td>
+<td>Original file cannot be resolved at the specified location.</td>
+</tr>
+<tr class="even">
+<td>Conflict</td>
+<td>Target name already exists or conflicts with another target.</td>
+</tr>
+<tr class="odd">
+<td>Invalid Name</td>
+<td>New name violates Windows filename rules.</td>
+</tr>
+<tr class="even">
+<td>Error</td>
+<td>Unexpected, access-related, or other file-system problem.</td>
+</tr>
+</tbody>
+</table>
+<p>Critical validation problems prevent the Rename action until they are
+resolved.</p>
+<h2 id="extension-check">7.1 Extension check</h2>
+<p>If Column D has been modified, the utility asks whether to continue
+using the original extension and process the file name only. Selecting
+No stops the affected operation and reports that extension changes are
+not supported.<br />
+<img src="images/image7.png"
+style="width:6.9in;height:0.58542in" /></p>
+<h1 id="rename-files">8. Rename Files</h1>
+<p>When validation is clear, click RENAME FILES. The application asks
+for user confirmation before changing any files.</p>
+<p>The utility renames files inside their existing folders. It does not
+move or copy them.</p>
+<p>After the operation, a final rename report is generated. The
+successful rename transaction is also recorded so that Undo / Rollback
+can use it.<br />
+<br />
+<br />
+<img src="images/image8.png"
+style="width:6.9in;height:2.29167in" /></p>
+<blockquote>
+<p>Recommended practice: after a large rename operation, open a few
+destination folders and confirm the results before starting another
+large operation.</p>
+</blockquote>
+<h1 id="undo-rollback">9. Undo / Rollback</h1>
+<p>Rollback is available for a completed rename operation that has a
+matching stored transaction record.</p>
+<h2 id="workflow">9.1 Workflow</h2>
+<ol type="1">
+<li><p>Select the previously exported Excel or CSV file in the UNDO /
+ROLLBACK section.</p></li>
+<li><p>Click VALIDATE &amp; PREVIEW ROLLBACK.</p></li>
+<li><p>Review the rollback preview.</p></li>
+<li><p>Click UNDO LAST RENAME and confirm.<br />
+<img src="images/image9.png"
+style="width:6.24545in;height:0.80645in" /><br />
+<img src="images/image10.png"
+style="width:3.58289in;height:1.54056in" /></p></li>
+</ol>
+<p>Rollback uses the original names from Column B together with the
+stored rename transaction. The utility checks the current file state
+before restoring names.</p>
+<blockquote>
+<p>Rollback is not a general version history. It is intended for the
+most recent completed rename transaction for which the required
+transaction record is available.</p>
+</blockquote>
+<h1 id="rename-rollback-preview">10. Rename / Rollback Preview</h1>
+<p>Click OPEN PREVIEW to open the detailed review in a separate window.
+This keeps the main application compact while allowing a large review
+table to be inspected independently.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Column</strong></th>
+<th><strong>Purpose</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Status</td>
+<td>Validation or rollback status.</td>
+</tr>
+<tr class="even">
+<td>Current / Original File</td>
+<td>Current file name for rename review, or original name for rollback
+review.</td>
+</tr>
+<tr class="odd">
+<td>New / Renamed File</td>
+<td>Requested new name for rename, or current renamed file for
+rollback.</td>
+</tr>
+<tr class="even">
+<td>File Path</td>
+<td>Folder containing the file.</td>
+</tr>
+<tr class="odd">
+<td>Message</td>
+<td>Reason or diagnostic information.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="images/image11.png"
+style="width:3.22788in;height:1.22642in" /></p>
+<h2 id="sorting">10.1 Sorting</h2>
+<p>Click any column header to sort the displayed rows. Click again to
+reverse the order.</p>
+<p>Sorting changes only the visual order of the preview. It does not
+change the underlying Excel/CSV file, transaction data, or actual rename
+logic.<br />
+<img src="images/image12.png"
+style="width:6.9in;height:0.53194in" /></p>
+<h1 id="about-and-help">11. About and Help</h1>
+<p>Use About → Help to open this manual in your default web browser.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 14%" />
+<col style="width: 30%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Menu item</strong></th>
+<th><strong>Action</strong></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Version</td>
+<td>Opens the About dialog with the application version, logo, and
+copyright information.</td>
+<td><img src="images/image13.png"
+style="width:1.95145in;height:1.78394in" /></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Help</td>
+<td>Opens the HTML manual in the default web browser.</td>
+<td><img src="images/image14.png"
+style="width:0.9793in;height:0.83345in" /></td>
+<td><img src="images/image15.png"
+style="width:3.03647in;height:1.96074in" /></td>
+</tr>
+</tbody>
+</table>
+<h1 id="safety-rules">12. Safety Rules</h1>
+<ul>
+<li><p>The utility renames files only. Standard rename does not move,
+copy, delete, or reorganize folders.</p></li>
+<li><p>Validation happens before renaming.</p></li>
+<li><p>Critical validation errors disable Rename.</p></li>
+<li><p>The user must confirm the rename operation.</p></li>
+<li><p>Existing target names and duplicate target names are
+checked.</p></li>
+<li><p>Invalid Windows filenames are rejected.</p></li>
+<li><p>Locked or inaccessible files are reported as failures or errors
+rather than silently ignored.</p></li>
+<li><p>Column D is not used to perform silent extension
+changes.</p></li>
+</ul>
+<h1 id="troubleshooting">13. Troubleshooting</h1>
+<h2 id="original-file-cannot-be-found">Original file cannot be
+found</h2>
+<p>Confirm that the folder in Column A is correct and that Column B
+contains the original name without the extension. Column D should
+contain the extension. The utility resolves the expected filename from
+these values.</p>
+<h2 id="new-file-name-contains-characters-not-allowed-by-windows">New
+file name contains characters not allowed by Windows</h2>
+<p>Use CLEAN FILE NAMES on the imported workbook or CSV. Review the
+cleaned output, then validate again.</p>
+<h2 id="windows-file-names-cannot-end-with-a-space-or-period">Windows
+file names cannot end with a space or period</h2>
+<p>Use CLEAN FILE NAMES. This removes trailing spaces and periods from
+Column C.</p>
+<h2 id="rollback-is-unavailable">Rollback is unavailable</h2>
+<p>Rollback requires the stored transaction from a completed rename
+operation that matches the selected Excel or CSV file.</p>
+<h2 id="drag-and-drop-does-not-work">Drag and drop does not work</h2>
+<p>Use Add Folder. Drag-and-drop depends on the Windows/Tkinter
+drag-and-drop support bundled with the application.</p>
+<h2 id="help-does-not-open">Help does not open</h2>
+<p>The EXE must have been built with the bundled docs folder. Rebuild
+using build_windows.bat from the complete project bundle.</p>
+<blockquote>
+<p>Editing note: This Word document is the editable source for the Help
+manual. After you revise it, return the edited DOCX and it can be
+converted into the final HTML Help page for About → Help.</p>
+</blockquote>
+</body>
+</html>
